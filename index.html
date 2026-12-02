@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f4ff">
+  <meta name="description" content="Verify PLOS ONE correction and retraction notices and triage their impact for research teams.">
+  <title>CorrectionDesk | Research notice review</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/brand.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to notice review</a>
+<header class="top"><div class="frame nav">
+  <a class="brand" href="./"><img src="/brand.png" width="43" height="43" alt=""><span>CorrectionDesk<small>Research notice review</small></span></a>
+  <nav aria-label="Workspace"><a href="#decision">Notice review</a><a href="#submit">Check a DOI</a></nav>
+  <button id="wallet" class="button wallet" type="button">Connect wallet</button>
+</div></header>
+<section class="hero"><div class="frame hero-inner">
+  <div class="hero-copy"><p class="eyebrow">Research integrity / PLOS ONE</p><h1>When a paper changes, know what to review.</h1>
+  <p>Cross-check the publisher’s notice with Crossref and record whether the change warrants a review of the study evidence.</p>
+  <a href="#submit" class="button primary hero-action">Check a notice DOI</a></div>
+  <aside class="network">
+    <div class="network-head"><img src="/brand.png" width="52" height="52" alt=""><div><h2>Evidence and consensus</h2><p>Sources used by validators</p></div></div>
+    <div class="source-ribbon">
+      <a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/" target="_blank" rel="noreferrer"><strong>Crossref</strong><small>Update relation</small></a>
+      <a href="https://api.plos.org/" target="_blank" rel="noreferrer"><strong>PLOS API</strong><small>Publisher notice</small></a>
+    </div>
+    <p id="network">GenLayer Studionet</p>
+  </aside>
+</div></section>
+<main id="main" class="frame">
+  <p id="message" role="status" class="message" hidden></p>
+  <div id="pending" class="pending" hidden><a id="tx-link" target="_blank" rel="noreferrer">Open transaction</a><button class="button quiet" id="check-status" type="button">Check status</button></div>
+  <section id="decision" class="workspace decision" aria-labelledby="review-title">
+    <header class="section-head"><h2 id="review-title">Notice review</h2><button class="button quiet" id="refresh" type="button">Load recent reviews</button></header>
+    <div class="grid">
+      <aside class="panel list"><div class="list-heading"><h3>Published notices</h3></div><div id="notice-list"></div></aside>
+      <article class="panel result" id="result"><h3>Select a notice</h3><p>Open a published report or submit a PLOS ONE notice DOI.</p></article>
+    </div>
+  </section>
+  <section id="submit" class="workspace form-grid" aria-label="Read or submit a notice">
+    <form class="panel form" id="notice-form">
+      <h2>Check a notice DOI</h2>
+      <label for="doi">Notice DOI</label>
+      <input id="doi" autocomplete="off" required placeholder="10.1371/journal.pone.0316746">
+      <p class="small">A wallet is needed to submit a new check. Existing reports are public.</p>
+      <div class="actions"><button class="button primary" type="submit" data-write>Review notice</button><button class="button quiet" id="lookup" type="button">Find reviewed DOI</button></div>
+    </form>
+    <aside class="panel note"><h3>What the decision covers</h3><p>The report routes corrections for evidence maintenance. It records a publisher-linked notice and the source text seen by validators. Reuse and citation decisions remain with the research team.</p></aside>
+  </section>
+</main>
+<footer class="frame footer"><span>CorrectionDesk · Publisher notice triage</span><a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/" target="_blank" rel="noreferrer">Crossref update metadata</a></footer>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>
